@@ -10,7 +10,7 @@
     main { max-width: 640px; margin-left: 8%; min-height: 100vh; padding: 28px 20px 56px 28px; border-left: 2px solid #d9534f; }
     h1 { font: 44px/1.2 Caveat, cursive; color: #1d3c8f; }
     input, textarea { display: block; width: 100%; box-sizing: border-box; margin-bottom: 28px; padding: 6px 2px; font: inherit; background: #fff; border: 0; border-bottom: 2px solid #333; }
-    button { font: 28px Caveat, cursive; color: #1d3c8f; background: #fff; border: 2px solid #333; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 4px 28px; cursor: pointer; margin-right: 20px; }
+    button, .btn { display: inline-block; font: 28px/36px Caveat, cursive; color: #1d3c8f; background: #fff; border: 2px solid #333; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 4px 28px; cursor: pointer; margin-right: 20px; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -21,7 +21,7 @@
     <textarea name="description" rows="7" placeholder="Що запам'яталося?" required><%= post?.description %></textarea>
     <input name="author" placeholder="Автор допису" required value="<%= post?.author %>">
     <button>Зберегти</button>
-    <a href="/posts">Назад</a>
+    <a class="btn" href="/posts">Назад</a>
   </form>
 </main>
 </body>

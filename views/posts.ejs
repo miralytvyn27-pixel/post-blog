@@ -9,21 +9,20 @@
     body { margin: 0; font: 18px/28px "Times New Roman", serif; color: #222; background-color: #fdfdfa; background-image: linear-gradient(#d5e3ee 1px, transparent 1px), linear-gradient(90deg, #d5e3ee 1px, transparent 1px); background-size: 28px 28px; }
     main { max-width: 640px; margin-left: 8%; min-height: 100vh; padding: 28px 20px 56px 28px; border-left: 2px solid #d9534f; overflow-wrap: anywhere; }
     h1, h2 { font-family: Caveat, cursive; color: #1d3c8f; margin: 0; line-height: 1.2; }
-    h1 { font-size: 52px; transform: rotate(-1.5deg); }
+    h1 { font-size: 52px; transform: rotate(-1.5deg); margin-bottom: 14px; }
     h2 { font-size: 32px; }
-    a, button { color: #1d3c8f; }
-    button { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+    button, .btn { display: inline-block; font: 26px/34px Caveat, cursive; color: #1d3c8f; background: #fff; border: 2px solid #333; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 2px 22px; cursor: pointer; text-decoration: none; }
     article { border: 2px solid #333; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 20px 28px; margin: 28px 0; background: #fff; }
     .text { white-space: pre-line; }
     .author { text-align: right; font-style: italic; }
-    .actions { display: flex; gap: 20px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 20px; }
     .actions form { margin: 0; }
   </style>
 </head>
 <body>
 <main>
   <h1>Читацький щоденник</h1>
-  <a href="/add-post">Зробити новий запис</a>
+  <a class="btn" href="/add-post">Зробити новий запис</a>
 
   <% posts.forEach((post) => { %>
     <article>
@@ -31,7 +30,7 @@
       <p class="text"><%= post.description %></p>
       <p class="author">Автор: <%= post.author %></p>
       <div class="actions">
-        <a href="/edit-post/<%= post.id %>">Редагувати</a>
+        <a class="btn" href="/edit-post/<%= post.id %>">Редагувати</a>
         <form method="post" action="/delete-post/<%= post.id %>">
           <button>Видалити</button>
         </form>
