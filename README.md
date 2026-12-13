@@ -9,4 +9,4 @@
 3. `npm run dev`
 4. Відкрити http://localhost:3000
 ## Демо
-https://https://post-blog-6n4g.onrender.com
+https://post-blog-6n4g.onrender.com
