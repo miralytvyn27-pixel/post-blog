@@ -1,31 +1,38 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>English studies</title>
+  <title>English Corner</title>
   <style>
-    body { font-family: Arial; max-width: 700px; margin: 0 auto; padding: 20px; background: #eaf4ff; }
-    article { background: white; border-radius: 25px; padding: 20px 25px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.12); overflow-wrap: anywhere; }
-    h2 { margin-top: 0; color: #1f5f99; }
-    .add, button { display: inline-block; background: #1f5f99; color: white; border: none; border-radius: 20px; padding: 8px 18px; text-decoration: none; cursor: pointer; }
+    body { font-family: Georgia, serif; max-width: 700px; margin: 0 auto; padding: 20px; background: #eaf1fb; color: #14213d; }
+    header { background: #14213d; color: white; text-align: center; padding: 20px; border-radius: 20px; border-bottom: 8px solid #c8102e; }
+    header h1 { margin: 0 0 5px; }
+    .add, button { display: inline-block; background: #c8102e; color: white; border: 0; border-radius: 20px; padding: 8px 18px; text-decoration: none; cursor: pointer; }
+    .add { margin-top: 20px; }
+    article { position: relative; background: white; border: 3px solid #14213d; border-radius: 30px; padding: 20px 25px; margin: 25px 0 40px; overflow-wrap: anywhere; }
+    article::after { content: ""; position: absolute; left: 45px; bottom: -13px; width: 20px; height: 20px; background: white; border-right: 3px solid #14213d; border-bottom: 3px solid #14213d; transform: rotate(45deg); }
+    h2 { margin-top: 0; color: #c8102e; }
     .actions { display: flex; gap: 15px; align-items: center; }
     .actions form { margin: 0; }
   </style>
 </head>
 <body>
-  <h1>English studies</h1>
-  <a class="add" href="/add-post">Додати пост</a>
+  <header>
+    <h1>English Corner </h1>
+    <p>Read, write and share in English!</p>
+  </header>
+  <a class="add" href="/add-post">+ New post</a>
 
   <% posts.forEach((post) => { %>
     <article>
-      <h2>Тема: <%= post.title %></h2>
+      <h2>Topic: <%= post.title %></h2>
       <p><%= post.description %></p>
-      <p><i>Автор: <%= post.author %></i></p>
+      <p><i>Author: <%= post.author %></i></p>
       <div class="actions">
-        <a href="/edit-post/<%= post.id %>">Редагувати</a>
+        <a href="/edit-post/<%= post.id %>">Edit</a>
         <form method="post" action="/delete-post/<%= post.id %>">
-          <button>Видалити</button>
+          <button>Delete</button>
         </form>
       </div>
     </article>
