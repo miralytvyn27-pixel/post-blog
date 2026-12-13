@@ -2,25 +2,32 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <title>Мій блог</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English studies</title>
   <style>
-    body { font-family: Arial; max-width: 700px; margin: 30px auto; }
-    article { border-bottom: 1px solid #ccc; padding: 10px 0; }
+    body { font-family: Arial; max-width: 700px; margin: 0 auto; padding: 20px; background: #eaf4ff; }
+    article { background: white; border-radius: 25px; padding: 20px 25px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.12); overflow-wrap: anywhere; }
+    h2 { margin-top: 0; color: #1f5f99; }
+    .add, button { display: inline-block; background: #1f5f99; color: white; border: none; border-radius: 20px; padding: 8px 18px; text-decoration: none; cursor: pointer; }
+    .actions { display: flex; gap: 15px; align-items: center; }
+    .actions form { margin: 0; }
   </style>
 </head>
 <body>
-  <h1>Мій блог</h1>
-  <a href="/add-post">Додати пост</a>
+  <h1>English studies</h1>
+  <a class="add" href="/add-post">Додати пост</a>
 
   <% posts.forEach((post) => { %>
     <article>
-      <h2><%= post.title %></h2>
+      <h2>Тема: <%= post.title %></h2>
       <p><%= post.description %></p>
       <p><i>Автор: <%= post.author %></i></p>
-      <a href="/edit-post/<%= post.id %>">Редагувати</a>
-      <form method="post" action="/delete-post/<%= post.id %>">
-        <button>Видалити</button>
-      </form>
+      <div class="actions">
+        <a href="/edit-post/<%= post.id %>">Редагувати</a>
+        <form method="post" action="/delete-post/<%= post.id %>">
+          <button>Видалити</button>
+        </form>
+      </div>
     </article>
   <% }) %>
 </body>
