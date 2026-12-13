@@ -2,20 +2,23 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <title>Пост</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Книжковий куточок</title>
   <style>
-    body { font-family: Arial; max-width: 700px; margin: 30px auto; }
-    input, textarea { display: block; width: 100%; margin-bottom: 10px; padding: 8px; }
+    body { font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #f4ead5; color: #3b2a1a; }
+    form { background: #fffaf0; border-left: 18px solid #8c2f39; border-radius: 6px 25px 25px 6px; padding: 25px; margin-bottom: 20px; box-shadow: 6px 6px 0 #d8c7a3; }
+    input, textarea { display: block; width: 100%; box-sizing: border-box; margin-bottom: 15px; padding: 10px; border: 1px solid #b59b72; border-radius: 8px; font: inherit; }
+    button { background: #2f5d50; color: white; border: 0; border-radius: 20px; padding: 10px 22px; cursor: pointer; font: inherit; }
   </style>
 </head>
 <body>
-  <h1><%= post ? "Редагувати пост" : "Новий пост" %></h1>
+  <h1><%= post ? "📖 Редагувати допис" : "📖 Новий допис" %></h1>
   <form method="post" action="<%= post ? '/edit-post/' + post.id : '/add-post' %>">
-    <input name="title" placeholder="Заголовок" required value="<%= post?.title %>">
-    <textarea name="description" placeholder="Опис" required><%= post?.description %></textarea>
-    <input name="author" placeholder="Автор" required value="<%= post?.author %>">
+    <input name="title" placeholder="Тема або назва книжки" required value="<%= post?.title %>">
+    <textarea name="description" rows="6" placeholder="Поділіться думками про книжку..." required><%= post?.description %></textarea>
+    <input name="author" placeholder="Автор допису" required value="<%= post?.author %>">
     <button>Зберегти</button>
   </form>
-  <a href="/posts">Назад</a>
+  <a href="/posts">← Назад</a>
 </body>
 </html>

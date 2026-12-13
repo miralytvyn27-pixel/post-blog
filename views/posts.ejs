@@ -1,38 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>English Corner</title>
+  <title>Книжковий куточок</title>
   <style>
-    body { font-family: Georgia, serif; max-width: 700px; margin: 0 auto; padding: 20px; background: #eaf1fb; color: #14213d; }
-    header { background: #14213d; color: white; text-align: center; padding: 20px; border-radius: 20px; border-bottom: 8px solid #c8102e; }
+    body { font-family: Georgia, serif; max-width: 700px; margin: 0 auto; padding: 20px; background: #f4ead5; color: #3b2a1a; }
+    header { background: #6b4226; color: #fff8e7; text-align: center; padding: 20px; border-radius: 12px; border-bottom: 10px solid #4a2c17; }
     header h1 { margin: 0 0 5px; }
-    .add, button { display: inline-block; background: #c8102e; color: white; border: 0; border-radius: 20px; padding: 8px 18px; text-decoration: none; cursor: pointer; }
+    .add, button { display: inline-block; background: #2f5d50; color: white; border: 0; border-radius: 20px; padding: 8px 18px; text-decoration: none; cursor: pointer; font: inherit; }
     .add { margin-top: 20px; }
-    article { position: relative; background: white; border: 3px solid #14213d; border-radius: 30px; padding: 20px 25px; margin: 25px 0 40px; overflow-wrap: anywhere; }
-    article::after { content: ""; position: absolute; left: 45px; bottom: -13px; width: 20px; height: 20px; background: white; border-right: 3px solid #14213d; border-bottom: 3px solid #14213d; transform: rotate(45deg); }
-    h2 { margin-top: 0; color: #c8102e; }
+    article { background: #fffaf0; border-left: 18px solid #8c2f39; border-radius: 6px 25px 25px 6px; padding: 20px 25px; margin: 25px 0; box-shadow: 6px 6px 0 #d8c7a3; overflow-wrap: anywhere; }
+    article:nth-of-type(3n+2) { border-left-color: #2f5d50; }
+    article:nth-of-type(3n) { border-left-color: #1f4e79; }
+    h2 { margin-top: 0; }
     .actions { display: flex; gap: 15px; align-items: center; }
     .actions form { margin: 0; }
   </style>
 </head>
 <body>
   <header>
-    <h1>English Corner </h1>
-    <p>Read, write and share in English!</p>
+    <h1>📚 Книжковий куточок</h1>
+    <p>Читаємо книжки та ділимося думками</p>
   </header>
-  <a class="add" href="/add-post">+ New post</a>
+  <a class="add" href="/add-post">+ Новий допис</a>
 
   <% posts.forEach((post) => { %>
     <article>
-      <h2>Topic: <%= post.title %></h2>
+      <h2>📖 Тема: <%= post.title %></h2>
       <p><%= post.description %></p>
-      <p><i>Author: <%= post.author %></i></p>
+      <p><i>✍️ Автор: <%= post.author %></i></p>
       <div class="actions">
-        <a href="/edit-post/<%= post.id %>">Edit</a>
+        <a href="/edit-post/<%= post.id %>">Редагувати</a>
         <form method="post" action="/delete-post/<%= post.id %>">
-          <button>Delete</button>
+          <button>Видалити</button>
         </form>
       </div>
     </article>
